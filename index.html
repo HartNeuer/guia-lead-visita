@@ -10,7 +10,14 @@
 <meta property="og:image" content="capa.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<!-- META PIXEL: cole aqui o código base do seu pixel da Meta -->
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1039335821833019');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1039335821833019&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
 <style>
 :root{--bg:#0d0b0b;--card:#181312;--line:#2e2522;--or:#ff6a1f;--off:#f7f0e8;--muted:#b3a89f;--green:#3fd07a;--red:#ff5a48}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -263,6 +270,7 @@ var CHECKOUT_URL = "https://pay.kiwify.com.br/r18uBcL";
 document.querySelectorAll('[data-checkout]').forEach(function (a) {
   if (CHECKOUT_URL.indexOf('http') === 0) a.href = CHECKOUT_URL + location.search;
   else a.href = '#oferta';
+  a.addEventListener('click', function () { if (window.fbq) fbq('track', 'InitiateCheckout', {value: 27.90, currency: 'BRL'}); });
 });
 </script>
 </body>
